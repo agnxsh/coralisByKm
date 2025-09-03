@@ -36,7 +36,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
       <div className="flex flex-col flex-1 small:mx-16 gap-y-4">
         {/* Main carousel container */}
         <div className="relative">
-          <Container className="relative aspect-[29/34] w-full overflow-hidden bg-ui-bg-subtle">
+          <Container className="relative aspect-[22/30] sm:aspect-[29/50] md:aspect-[35/50] max-w-[100vw] md:min-w-[400px] md:w-full overflow-hidden bg-ui-bg-subtle">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
@@ -98,7 +98,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
         {/* Thumbnail navigation - only show if more than 1 image */}
         {images.length > 1 && (
           <motion.div
-            className="flex gap-2 justify-center mt-4"
+            className="flex gap-2 justify-center mt-4 overflow-x-auto overflow-y-hidden p-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
@@ -107,7 +107,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
               <motion.button
                 key={image.id}
                 onClick={() => goToImage(index)}
-                className={`relative w-16 h-16 rounded-md overflow-hidden transition-all duration-300 ${
+                className={`relative h-10 w-10 md:w-16 md:h-16 rounded-md overflow-hidden transition-all duration-300 ${
                   index === currentIndex
                     ? "ring-2 ring-gray-900 scale-105"
                     : "hover:scale-105 opacity-70 hover:opacity-100"
