@@ -42,13 +42,17 @@ export default function CartDrawer() {
 
   async function handleCheckout(e: React.FormEvent) {
     e.preventDefault()
-    if (items.length === 0) return
+    if (items.length === 0 || submitting) return
 
     setSubmitting(true)
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 15000)
+
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           customerName: form.customerName,
           customerEmail: form.customerEmail,
@@ -69,7 +73,7 @@ export default function CartDrawer() {
           notes: form.notes,
         }),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       if (!res.ok) {
         toast.error(data.error || "Could not complete order")
         return
@@ -78,9 +82,14 @@ export default function CartDrawer() {
       clearCart()
       setView("confirmed")
       toast.success("Order confirmed!")
-    } catch {
-      toast.error("Network error while placing order")
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        toast.error("Request timed out. Please try placing your order again.")
+      } else {
+        toast.error("Network error while placing order. Please try again.")
+      }
     } finally {
+      clearTimeout(timeoutId)
       setSubmitting(false)
     }
   }
