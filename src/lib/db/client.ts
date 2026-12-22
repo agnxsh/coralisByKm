@@ -108,12 +108,12 @@ async function runSchemaAndSeed(): Promise<void> {
   // Seed default admin if none exists
   const adminCountRes = await db.execute("SELECT COUNT(*) as cnt FROM admin_users")
   const adminCount = Number(adminCountRes.rows[0]?.cnt ?? 0)
+  const defaultEmail = process.env.ADMIN_DEFAULT_EMAIL || "kanyaka.mukherjee03@gmail.com"
 
   if (adminCount === 0) {
     const now = new Date().toISOString()
     const defaultUsername = process.env.ADMIN_DEFAULT_USERNAME || "coralis_admin"
     const defaultPassword = process.env.ADMIN_DEFAULT_PASSWORD || "Coralis@2026!"
-    const defaultEmail = process.env.ADMIN_DEFAULT_EMAIL || "km@coralisbykm.com"
 
     await db.execute({
       sql: `INSERT INTO admin_users (id, username, email, password_hash, display_name, created_at, updated_at)
@@ -127,6 +127,12 @@ async function runSchemaAndSeed(): Promise<void> {
         now,
         now,
       ],
+    })
+  } else {
+    // Migrate legacy placeholder email if still present
+    await db.execute({
+      sql: "UPDATE admin_users SET email = ? WHERE email = 'km@coralisbykm.com'",
+      args: [defaultEmail],
     })
   }
 
