@@ -39,7 +39,7 @@ export function AudioPlayer({isPlaying, setIsPlaying}: {isPlaying: boolean, setI
       />
       <Button 
         onClick={toggleAudio} 
-        className="absolute bottom-6 md:top-6 left-6 h-10 w-10 z-50 bg-black/10 backdrop-blur-sm hover:bg-black/20 text-white/90 rounded-full p-3 transition-all duration-300"
+        className="fixed bottom-6 right-6 h-11 w-11 z-[70] bg-[#1E2D30]/80 backdrop-blur-md hover:bg-[#A66F6F] text-white rounded-full p-3 shadow-lg border border-white/25 transition-all duration-300"
         aria-label={isPlaying ? "Pause background music" : "Play background music"}
       >
         {isPlaying ? (

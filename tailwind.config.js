@@ -82,8 +82,9 @@ module.exports = {
           "sans-serif",
         ],
         seasons: [
-          "The Seasons",
-          "sans-serif",
+          "var(--font-playfair)",
+          "Georgia",
+          "serif",
         ],
       },
       keyframes: {

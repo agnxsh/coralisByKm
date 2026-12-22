@@ -256,7 +256,7 @@ async function runSchemaAndSeed(): Promise<void> {
         collection: "Atelier",
         priceInr: 3800,
         compareAtPriceInr: null,
-        images: ["/inspirations/inspo1.png", "/landing2.jpg"],
+        images: ["/kanyaka.jpeg", "/landing2.jpg"],
         fabricCare: "Natural palm & organic cotton lining. Wipe clean with a damp cloth.",
         badge: null,
         variants: [

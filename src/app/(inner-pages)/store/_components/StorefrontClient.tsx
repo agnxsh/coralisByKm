@@ -84,13 +84,19 @@ export default function StorefrontClient({
     <main className="pt-24 sm:pt-28">
       {/* Immersive Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-14">
-        <div className="relative rounded-[2rem] overflow-hidden min-h-[420px] sm:min-h-[500px] flex items-end p-6 sm:p-12 shadow-2xl shadow-teal-950/10">
+        <div className="relative rounded-[2rem] overflow-hidden min-h-[420px] sm:min-h-[500px] flex items-end p-6 sm:p-12 shadow-2xl shadow-teal-950/10 bg-[#162326]">
           <img
             src="/beach-banner.jpg"
             alt="Coralis Resort Collection"
             className="absolute inset-0 w-full h-full object-cover scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f1d20]/85 via-[#0f1d20]/35 to-transparent" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(15, 29, 32, 0.90) 0%, rgba(15, 29, 32, 0.52) 55%, rgba(15, 29, 32, 0.25) 100%)",
+            }}
+          />
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -203,10 +209,9 @@ export default function StorefrontClient({
             return (
               <motion.article
                 key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
                 className="group bg-white/85 backdrop-blur-sm rounded-3xl border border-slate-200/70 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 flex flex-col"
               >
                 <div className="relative aspect-[3/4] overflow-hidden bg-slate-100">
@@ -214,12 +219,14 @@ export default function StorefrontClient({
                     <img
                       src={primaryImg}
                       alt={product.title}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     {secondaryImg !== primaryImg && (
                       <img
                         src={secondaryImg}
                         alt={product.title}
+                        loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                       />
                     )}
