@@ -3,6 +3,8 @@ import { Montserrat, Playfair_Display } from 'next/font/google';
 import { Toaster } from 'sonner';
 import '../styles/globals.css';
 import { siteConfig } from './_utils/siteConfig';
+import { CartProvider } from '@lib/context/cart-context';
+import CartDrawer from './_components/CartDrawer';
 
 
 const playfair = Playfair_Display({ 
@@ -56,8 +58,11 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={`${playfair.variable} ${montserrat.variable} font-sans bg-gradient-to-br from-white via-teal-50 to-white`}>
-        {children}
-        <Toaster position="top-center" />
+        <CartProvider>
+          {children}
+          <CartDrawer />
+          <Toaster position="top-center" />
+        </CartProvider>
       </body>
     </html>
   );
